@@ -1,0 +1,32 @@
+# Sección III – Replica set "rsFarma" con tres servidores MongoDB.
+# Cada nodo se publica en su propio puerto (27031, 27032, 27033).
+name: farmabajio-replica
+
+x-nodo: &nodo
+  image: mongo:7
+  command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all"]
+
+services:
+  rs1:
+    <<: *nodo
+    container_name: fb-rs1
+    hostname: fb-rs1
+    ports: ["27031:27017"]
+    volumes: [datos-rs1:/data/db, ./:/scripts:ro]
+  rs2:
+    <<: *nodo
+    container_name: fb-rs2
+    hostname: fb-rs2
+    ports: ["27032:27017"]
+    volumes: [datos-rs2:/data/db, ./:/scripts:ro]
+  rs3:
+    <<: *nodo
+    container_name: fb-rs3
+    hostname: fb-rs3
+    ports: ["27033:27017"]
+    volumes: [datos-rs3:/data/db, ./:/scripts:ro]
+
+volumes:
+  datos-rs1:
+  datos-rs2:
+  datos-rs3:
