@@ -1,0 +1,16 @@
+# Sección II – Un solo servidor MongoDB para las recetas.
+# Se publica en el puerto 27030 para no chocar con otro Mongo en 27017.
+name: farmabajio-recetas
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: fb-mongo
+    ports:
+      - "27030:27017"
+    volumes:
+      - datos:/data/db
+      - ./:/scripts:ro
+
+volumes:
+  datos:
