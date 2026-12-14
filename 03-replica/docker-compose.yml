@@ -1,0 +1,28 @@
+services:
+  mongo1:
+    image: mongo:7
+    container_name: fb-mongo1
+    hostname: mongo1
+    command: mongod --replSet rsFarma --bind_ip_all
+    ports:
+      - "27031:27017"
+    volumes:
+      - ./scripts:/scripts
+  mongo2:
+    image: mongo:7
+    container_name: fb-mongo2
+    hostname: mongo2
+    command: mongod --replSet rsFarma --bind_ip_all
+    ports:
+      - "27032:27017"
+    volumes:
+      - ./scripts:/scripts
+  mongo3:
+    image: mongo:7
+    container_name: fb-mongo3
+    hostname: mongo3
+    command: mongod --replSet rsFarma --bind_ip_all
+    ports:
+      - "27033:27017"
+    volumes:
+      - ./scripts:/scripts
